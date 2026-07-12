@@ -81,11 +81,9 @@ const UI = {
     container.querySelectorAll('.btn-char-play').forEach(function(btn) {
       btn.addEventListener('click', function(e) {
         var slotIdx = parseInt(e.target.dataset.slot);
-        game.currentSlot = slotIdx;
-        game.activeCharIndex = slotIdx;
-        game.state = SaveManager.load(slotIdx);
-        if (game.state) {
-          self.showMainGame();
+        var state = SaveManager.load(slotIdx);
+        if (state) {
+          Game.startGame(slotIdx, state);
         }
       });
     });
@@ -145,12 +143,9 @@ const UI = {
         return;
       }
       var newState = GameManager.createNewState(slot, name, cls);
-      game.currentSlot = slot;
-      game.activeCharIndex = slot;
-      game.state = newState;
       SaveManager.save(slot, newState);
       overlay.remove();
-      self.showMainGame();
+      Game.startGame(slot, newState);
     });
   },
 
@@ -1605,9 +1600,30 @@ const UI = {
         if (c) {
           var hpFills = el.querySelectorAll('.hp-fill');
           var mpFills = el.querySelectorAll('.mp-fill');
-          var hpNums = el.querySelectorAll('.hp-numbers, .bar-row .bar-numbers');
           hpFills.forEach(function(f) { f.style.width = UI._pct(c.hp, c.maxHp) + '%'; });
           mpFills.forEach(function(f) { f.style.width = UI._pct(c.mp, c.maxMp) + '%'; });
+
+          /* update battle summary */
+          var cs = game.combatState || {};
+          if (cs.lastSummary) {
+            var summaryEl = el.querySelector('.summary-text');
+            if (summaryEl) summaryEl.textContent = cs.lastSummary.text;
+          }
+
+          /* update combat log */
+          var logEl = el.querySelector('.combat-log');
+          if (logEl && cs.log) {
+            var startIdx = Math.max(0, cs.log.length - 30);
+            logEl.innerHTML = '';
+            for (var li = startIdx; li < cs.log.length; li++) {
+              var entry = cs.log[li];
+              var div = document.createElement('div');
+              div.className = 'log-entry' + (entry.type ? ' ' + entry.type : '');
+              div.textContent = entry.text;
+              logEl.appendChild(div);
+            }
+            logEl.scrollTop = logEl.scrollHeight;
+          }
         }
       }
     }

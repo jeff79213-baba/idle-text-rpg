@@ -345,9 +345,7 @@ const Game = {
       this._lastUIUpdate = now;
       if (game.state) {
         UI.renderCharacterBar();
-        if (game.activeTab === 'combat') {
-          UI.renderCombatTab();
-        }
+        UI.update();
       }
     }
 
