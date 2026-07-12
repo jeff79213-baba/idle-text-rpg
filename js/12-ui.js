@@ -39,7 +39,7 @@ const UI = {
     const login = document.getElementById('login-screen');
     const gameUI = document.getElementById('game-screen');
     if (login) login.classList.remove('hidden');
-    if (gameUI) gameUI.classList.add('hidden');
+    if (gameUI) { gameUI.classList.remove('visible'); gameUI.classList.add('hidden'); }
 
     const container = document.getElementById('char-slots');
     if (!container) return;
@@ -161,7 +161,7 @@ const UI = {
     var login = document.getElementById('login-screen');
     var gameUI = document.getElementById('game-screen');
     if (login) login.classList.add('hidden');
-    if (gameUI) gameUI.classList.remove('hidden');
+    if (gameUI) { gameUI.classList.remove('hidden'); gameUI.classList.add('visible'); }
 
     this._renderBottomTabs();
     this.renderCharacterBar();
@@ -195,10 +195,10 @@ const UI = {
     document.querySelectorAll('.tab-btn').forEach(function(b) {
       b.classList.toggle('active', b.dataset.tab === tabName);
     });
-    var content = document.getElementById('tab-content');
+    var content = document.getElementById('game-content');
     if (!content) return;
     content.innerHTML = '';
-    content.className = 'tab-content tab-' + tabName;
+    content.className = 'game-content tab-' + tabName;
 
     switch (tabName) {
       case 'combat': this.renderCombatTab(); break;
@@ -253,7 +253,7 @@ const UI = {
      COMBAT TAB
      ============================================================ */
   renderCombatTab() {
-    var el = document.getElementById('tab-content');
+    var el = document.getElementById('game-content');
     if (!el || !game.state) return;
     var c = game.state.chars[game.activeCharIndex];
     if (!c) return;
@@ -453,7 +453,7 @@ const UI = {
      EQUIP TAB
      ============================================================ */
   renderEquipTab() {
-    var el = document.getElementById('tab-content');
+    var el = document.getElementById('game-content');
     if (!el || !game.state) return;
     var c = game.state.chars[game.activeCharIndex];
     if (!c) return;
@@ -651,7 +651,7 @@ const UI = {
      ENHANCE TAB
      ============================================================ */
   renderEnhanceTab() {
-    var el = document.getElementById('tab-content');
+    var el = document.getElementById('game-content');
     if (!el || !game.state) return;
     var c = game.state.chars[game.activeCharIndex];
     if (!c) return;
@@ -896,7 +896,7 @@ const UI = {
      SKILL TAB
      ============================================================ */
   renderSkillTab() {
-    var el = document.getElementById('tab-content');
+    var el = document.getElementById('game-content');
     if (!el || !game.state) return;
     var c = game.state.chars[game.activeCharIndex];
     if (!c) return;
@@ -1056,7 +1056,7 @@ const UI = {
      MENU TAB
      ============================================================ */
   renderMenuTab() {
-    var el = document.getElementById('tab-content');
+    var el = document.getElementById('game-content');
     if (!el || !game.state) return;
     var c = game.state.chars[game.activeCharIndex];
     var settings = game.state.settings || {};
@@ -1599,7 +1599,7 @@ const UI = {
 
     /* update HP/MP bars in combat tab */
     if (game.activeTab === 'combat') {
-      var el = document.getElementById('tab-content');
+      var el = document.getElementById('game-content');
       if (el) {
         var c = game.state.chars[game.activeCharIndex];
         if (c) {

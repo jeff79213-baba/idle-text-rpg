@@ -74,7 +74,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-main);
   font-family: var(--font-main);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   overflow: hidden;
   width: 100vw;
@@ -158,26 +158,26 @@ ol {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
   background: radial-gradient(ellipse at center, #1f2b47 0%, var(--bg-primary) 70%);
   padding: 20px;
 }
 
 .login-card {
   width: 100%;
-  max-width: 420px;
+  max-width: 480px;
   background: var(--bg-panel);
   border-radius: var(--radius-lg);
-  padding: 32px 24px;
+  padding: 40px 32px;
   box-shadow: var(--shadow-lg);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .login-title {
   text-align: center;
-  font-size: 2.2rem;
+  font-size: 3rem;
   font-weight: 800;
   margin-bottom: 4px;
   background: linear-gradient(135deg, var(--color-gold), #ffd700, var(--color-gold));
@@ -188,11 +188,65 @@ ol {
   animation: shimmer 3s ease-in-out infinite;
 }
 
-.login-subtitle {
-  text-align: center;
-  color: var(--text-secondary);
+/* Character slots inside login card */
+.char-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.char-slot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+}
+
+.char-slot-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.char-slot-name {
+  font-weight: 600;
+  color: var(--text-header);
+  font-size: 1.1rem;
+}
+
+.char-slot-class,
+.char-slot-map {
   font-size: 0.85rem;
-  margin-bottom: 28px;
+  color: var(--text-secondary);
+}
+
+.char-slot-gold {
+  font-size: 0.9rem;
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+.char-slot-empty {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.char-slot-actions .btn {
+  font-size: 0.9rem;
+}
+
+.char-slot-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.char-slot-actions .btn {
+  white-space: nowrap;
 }
 
 .slot-list {
@@ -398,6 +452,17 @@ ol {
   pointer-events: none;
 }
 
+.game-screen {
+  display: none;
+}
+
+.game-screen.visible {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
 /* --- 4. Main Game Layout --- */
 .game-container {
   display: flex;
@@ -449,6 +514,39 @@ ol {
   display: flex;
   z-index: 100;
   box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.tab-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 0;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+  position: relative;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.tab-btn.active {
+  color: var(--color-gold);
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--color-gold);
+  border-radius: 0 0 2px 2px;
 }
 
 .tab-item {
@@ -518,6 +616,12 @@ ol {
   max-width: 80px;
 }
 
+.char-title {
+  font-size: 0.7rem;
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+
 .char-level {
   font-size: 0.7rem;
   color: var(--color-gold);
@@ -530,6 +634,100 @@ ol {
   flex-direction: column;
   gap: 3px;
   min-width: 0;
+}
+
+.char-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.char-bar-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.char-bar-map {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.char-bar-bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 8px;
+}
+
+.char-bar-gold {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bar-row.large {
+  margin-bottom: 4px;
+}
+
+.bar-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.bar-track {
+  flex: 1;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-track.large {
+  height: 16px;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 500ms ease;
+  min-width: 2%;
+}
+
+.hp-fill {
+  background: linear-gradient(90deg, var(--hp-gradient-start), var(--hp-gradient-end));
+}
+
+.mp-fill {
+  background: linear-gradient(90deg, var(--mp-gradient-start), var(--mp-gradient-end));
+}
+
+.exp-fill {
+  background: linear-gradient(90deg, var(--exp-gradient-start), var(--exp-gradient-end));
+}
+
+.bar-numbers {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  min-width: 56px;
+  text-align: right;
 }
 
 .stat-bar {
@@ -596,6 +794,173 @@ ol {
 }
 
 /* --- 6. Combat Tab --- */
+.combat-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.combat-bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.btn-potion {
+  padding: 8px 12px;
+  background: var(--bg-accent);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.auto-potion-indicator {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.auto-potion-indicator.on {
+  color: #44cc44;
+}
+
+.combat-summary {
+  background: var(--bg-panel);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.summary-text {
+  font-size: 0.85rem;
+  color: var(--text-main);
+}
+
+.summary-text.idle-text {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.combat-log-section {
+  margin-bottom: 10px;
+}
+
+.combat-log-section summary {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+.combat-log {
+  background: var(--bg-input);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  margin-top: 6px;
+}
+
+.log-entry {
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.skill-quick-area {
+  margin-bottom: 10px;
+}
+
+.skill-quick-cards {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.skill-quick-cards .skill-card {
+  flex-shrink: 0;
+  width: 80px;
+  padding: 8px;
+  background: var(--bg-panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.skill-quick-cards .skill-card-name {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-header);
+}
+
+.skill-quick-cards .skill-card-tier {
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+}
+
+.skill-quick-cards .skill-card-mp {
+  font-size: 0.6rem;
+  color: var(--mp-gradient-start);
+}
+
+.btn-more-skills {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.combat-map-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--bg-panel);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+}
+
+.map-display {
+  flex: 1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-header);
+}
+
+.difficulty-display {
+  font-size: 0.7rem;
+  color: var(--color-gold);
+}
+
+.stats-section {
+  margin-bottom: 10px;
+}
+
+.stats-section summary {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 8px;
+  background: var(--bg-input);
+  border-radius: var(--radius-md);
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--text-main);
+}
+
 .battle-stage-info {
   display: flex;
   align-items: center;
@@ -1749,6 +2114,71 @@ ol {
   animation: fadeIn 200ms ease;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 200ms ease;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 380px;
+  max-height: 80vh;
+  background: var(--bg-panel);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 300ms ease;
+  overflow-y: auto;
+}
+
+.modal-box h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-actions .btn {
+  flex: 1;
+}
+
+.input-field {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg-input);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: var(--color-gold);
+}
+
+.input-small {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 0.8rem;
 }
 
 .modal-card {
