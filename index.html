@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="description" content="天堂×希望Online×天上碑 三合一放置手遊">
+  <title>放置天堂三合一</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css?v=1.0.0">
+</head>
+<body>
+  <div id="app" class="game-container">
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+      <div class="login-title">
+        <h1>放置天堂</h1>
+        <p class="login-subtitle">天堂 × 希望Online × 天上碑</p>
+      </div>
+      <div id="char-slots" class="char-slots"></div>
+    </div>
+
+    <!-- Main Game -->
+    <div id="game-screen" class="game-screen" style="display:none;">
+      <!-- Top Character Bar -->
+      <div id="char-bar" class="char-bar"></div>
+
+      <!-- Game Content -->
+      <div id="game-content" class="game-content"></div>
+
+      <!-- Bottom Tab Bar -->
+      <div id="tab-bar" class="tab-bar">
+        <button class="tab-btn active" data-tab="combat">
+          <span class="tab-icon">⚔️</span>
+          <span class="tab-label">戰鬥</span>
+        </button>
+        <button class="tab-btn" data-tab="equip">
+          <span class="tab-icon">🎒</span>
+          <span class="tab-label">裝備</span>
+        </button>
+        <button class="tab-btn" data-tab="enhance">
+          <span class="tab-icon">🔨</span>
+          <span class="tab-label">強化</span>
+        </button>
+        <button class="tab-btn" data-tab="skill">
+          <span class="tab-icon">📜</span>
+          <span class="tab-label">技能</span>
+        </button>
+        <button class="tab-btn" data-tab="menu">
+          <span class="tab-icon">☰</span>
+          <span class="tab-label">選單</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-overlay" class="modal-overlay" style="display:none;">
+    <div id="modal-content" class="modal-content"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts (load order matters!) -->
+  <script src="lib/lz-string.min.js"></script>
+  <script src="js/00-config.js?v=1.0.0"></script>
+  <script src="js/01-data.js?v=1.0.0"></script>
+  <script src="js/02-save.js?v=1.0.0"></script>
+  <script src="js/03-rng.js?v=1.0.0"></script>
+  <script src="js/04-combat.js?v=1.0.0"></script>
+  <script src="js/05-offline.js?v=1.0.0"></script>
+  <script src="js/06-inventory.js?v=1.0.0"></script>
+  <script src="js/07-enhance.js?v=1.0.0"></script>
+  <script src="js/08-training.js?v=1.0.0"></script>
+  <script src="js/09-skill.js?v=1.0.0"></script>
+  <script src="js/10-drop.js?v=1.0.0"></script>
+  <script src="js/11-achievement.js?v=1.0.0"></script>
+  <script src="js/12-ui.js?v=1.0.0"></script>
+  <script src="js/13-chat.js?v=1.0.0"></script>
+  <script src="js/14-main.js?v=1.0.0"></script>
+  <script>
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    // Start game
+    document.addEventListener('DOMContentLoaded', function() {
+      Game.init();
+    });
+  </script>
+</body>
+</html>
